@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { Calendar, MapPin, Video, ArrowLeft, Clock, UserCheck, Share2, Users } from 'lucide-react';
+import { Calendar, MapPin, Video, ArrowLeft, Clock, UserCheck, Share2, Users, Check } from 'lucide-react';
 
 export const EventDetails = () => {
     const { eventId } = useParams();
     const navigate = useNavigate();
     const { events, currentUser, rsvpEvent } = useApp();
+    const [showToast, setShowToast] = useState(false);
 
     const event = events.find(e => e.id === eventId);
 
@@ -24,8 +25,32 @@ export const EventDetails = () => {
         }
     };
 
+    const handleShare = async () => {
+        const shareData = {
+            title: event.title,
+            text: `Check out this event: ${event.title}`,
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                console.error('Error sharing:', err);
+            }
+        } else {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                setShowToast(true);
+                setTimeout(() => setShowToast(false), 3000);
+            } catch (err) {
+                console.error('Failed to copy:', err);
+            }
+        }
+    };
+
     return (
-        <div className="max-w-4xl mx-auto animate-fade-in pb-20">
+        <div className="max-w-4xl mx-auto animate-fade-in pb-20 relative">
             <button onClick={() => navigate('/events')} className="flex items-center text-slate-500 hover:text-slate-800 mb-6 font-medium">
                 <ArrowLeft size={18} className="mr-2" /> Back to Events
             </button>
@@ -111,7 +136,10 @@ export const EventDetails = () => {
                                     </button>
                                 )}
 
-                                <button className="w-full py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl font-semibold hover:bg-slate-100 transition-colors flex items-center justify-center">
+                                <button 
+                                    onClick={handleShare}
+                                    className="w-full py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl font-semibold hover:bg-slate-100 transition-colors flex items-center justify-center"
+                                >
                                     <Share2 size={16} className="mr-2" /> Share
                                 </button>
                                 
@@ -127,6 +155,16 @@ export const EventDetails = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Toast Notification */}
+            {showToast && (
+                <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-xl flex items-center space-x-2 animate-fade-in z-50">
+                    <div className="bg-green-500 rounded-full p-1">
+                        <Check size={12} className="text-white" />
+                    </div>
+                    <span className="text-sm font-medium">Link copied to clipboard</span>
+                </div>
+            )}
         </div>
     );
 };

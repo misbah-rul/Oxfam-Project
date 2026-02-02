@@ -28,7 +28,7 @@ const StatusBadge = ({ status }: { status: ContentStatus }) => {
 };
 
 export const Dashboard = () => {
-  const { currentUser, projects, intents, notifications, toggleSavedProject, campaigns, events, addCampaign, createEvent, updateEvent, updateCampaignStatus, updateEventStatus } = useApp();
+  const { currentUser, projects, intents, toggleSavedProject, campaigns, events, addCampaign, createEvent, updateEvent, updateCampaignStatus, updateEventStatus } = useApp();
   const navigate = useNavigate();
 
   // Local Dashboard State
@@ -41,7 +41,7 @@ export const Dashboard = () => {
 
   // Form States
   const [newCampaign, setNewCampaign] = useState({ title: '', type: 'awareness' as const, goal: 1000 });
-  const [newEvent, setNewEvent] = useState({ title: '', date: '', location: '', type: 'online' as const });
+  const [newEvent, setNewEvent] = useState<{ title: string; date: string; location: string; type: 'online' | 'in-person' }>({ title: '', date: '', location: '', type: 'online' });
 
   if (!currentUser) return <div className="p-8 text-center">Please log in to view dashboard</div>;
 

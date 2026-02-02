@@ -198,7 +198,7 @@ export const Profile = () => {
                             <>
                                 <div className="flex items-center space-x-2">
                                      <h1 className="text-2xl font-bold text-slate-900">{currentUser.name}</h1>
-                                     {currentUser.verified && <Award size={18} className="text-blue-500" title="Identity Verified" />}
+                                     {currentUser.verified && <span title="Identity Verified"><Award size={18} className="text-blue-500" /></span>}
                                 </div>
                                 <p className="text-slate-500 font-medium">{currentUser.organization || 'Independent Member'}</p>
                                 

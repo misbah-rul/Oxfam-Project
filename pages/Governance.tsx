@@ -1,9 +1,9 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Check, X, ShieldAlert } from 'lucide-react';
+import { Check, X, ShieldAlert, ShieldCheck } from 'lucide-react';
 
 export const Governance = () => {
-    const { projects, users, verifyProject, verifyUser, allUsers } = useApp();
+    const { projects, verifyProject, verifyUser, allUsers } = useApp();
 
     const pendingProjects = projects.filter(p => p.status === 'pending_verification');
     const pendingUsers = allUsers.filter(u => !u.verified);
@@ -97,5 +97,3 @@ export const Governance = () => {
         </div>
     );
 };
-
-import { ShieldCheck } from 'lucide-react';
